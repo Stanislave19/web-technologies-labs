@@ -1,0 +1,343 @@
+<!doctype html>
+<html>
+<head>
+<title>Вивчаємо HTML - Савош Станіслав</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header>
+<h1>Навчальний посібник: Вивчаємо HTML</h1>
+<h4>Савош Станіслав Миколайович, гр. ФЕІ-25с</h4>
+<p>Ласкаво просимо до навчального міні-довідника з HTML! Нижче наведено 14 практичних
+блоків: питання &rarr; відповідь &rarr; приклад HTML-коду &rarr; результат його виконання
+безпосередньо у браузері.</p>
+<p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Billy_Herrington.jpg/500px-Billy_Herrington.jpg" alt="Ілюстрація до навчального матеріалу" width="220">
+</p>
+</header>
+
+<hr>
+
+<!-- Блок 1 -->
+<section>
+<h2>Блок 1. Заголовки в HTML</h2>
+<p><b>Питання:</b> Як створити заголовки різних рівнів в HTML?</p>
+<p><b>Відповідь:</b> Для створення заголовків використовуються теги від &lt;h1&gt; до
+&lt;h6&gt;. Тег &lt;h1&gt; визначає заголовок найвищого (найважливішого) рівня, а
+&lt;h6&gt; — найнижчого.</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;h1&gt;Заголовок 1-го рівня&lt;/h1&gt;
+&lt;h3&gt;Заголовок 3-го рівня&lt;/h3&gt;
+&lt;h6&gt;Заголовок 6-го рівня&lt;/h6&gt;</code></pre>
+<p><b>Результат:</b></p>
+<h1>Заголовок 1-го рівня</h1>
+<h3>Заголовок 3-го рівня</h3>
+<h6>Заголовок 6-го рівня</h6>
+</section>
+
+<hr>
+
+<!-- Блок 2 -->
+<section>
+<h2>Блок 2. Текстові абзаци</h2>
+<p><b>Питання:</b> Як розбити текст на окремі абзаци в HTML?</p>
+<p><b>Відповідь:</b> Текстові абзаци створюються за допомогою парного тегу &lt;p&gt;.
+Браузер автоматично додає відступи зверху і знизу кожного абзацу.</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;p&gt;Це перший абзац навчального тексту.&lt;/p&gt;
+&lt;p&gt;Це другий абзац, який починається з нового рядка.&lt;/p&gt;</code></pre>
+<p><b>Результат:</b></p>
+<p>Це перший абзац навчального тексту.</p>
+<p>Це другий абзац, який починається з нового рядка.</p>
+</section>
+
+<hr>
+
+<!-- Блок 3 -->
+<section>
+<h2>Блок 3. Гіперпосилання та зображення-посилання</h2>
+<p><b>Питання:</b> Як створити гіперпосилання і як зробити зображення клікабельним?</p>
+<p><b>Відповідь:</b> Для гіперпосилання використовується тег &lt;a&gt; з атрибутом
+href. Якщо вкласти тег &lt;img&gt; усередину тегу &lt;a&gt;, саме зображення стає
+посиланням.</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;a href="https://www.w3schools.com/html/default.asp"&gt;
+  &lt;img src="..." alt="Навчальне фото" width="150"&gt;
+&lt;/a&gt;</code></pre>
+<p><b>Результат:</b></p>
+<p>
+<a href="https://www.w3schools.com/html/default.asp">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Danny_Choo_and_Billy_Herrington.jpg" alt="Навчальне фото-посилання" width="200">
+</a>
+</p>
+</section>
+
+<hr>
+
+<!-- Блок 4 -->
+<section>
+<h2>Блок 4. Вставка зображень</h2>
+<p><b>Питання:</b> Як додати зображення на HTML-сторінку?</p>
+<p><b>Відповідь:</b> Зображення додається непарним тегом &lt;img&gt;. Атрибут src
+вказує шлях (або URL) до графічного файлу, атрибут alt містить альтернативний
+текстовий опис, а width/height задають розмір.</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;img src="Billy_Herrington_cropped.jpg" alt="Ілюстрація" width="180"&gt;</code></pre>
+<p><b>Результат:</b></p>
+<p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Billy_Herrington_%28cropped%29.jpg" alt="Ілюстрація" width="180">
+</p>
+</section>
+
+<hr>
+
+<!-- Блок 5 -->
+<section>
+<h2>Блок 5. Марковані списки</h2>
+<p><b>Питання:</b> Як створити маркований (ненумерований) список?</p>
+<p><b>Відповідь:</b> Маркований список створюється тегом-контейнером &lt;ul&gt;, а
+кожен елемент — тегом &lt;li&gt;. Вигляд маркера змінюється атрибутом type (disc,
+circle, square).</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;ul type="square"&gt;
+  &lt;li&gt;Не має нумерації&lt;/li&gt;
+  &lt;li&gt;Кожен пункт — тег li&lt;/li&gt;
+  &lt;li&gt;Маркер задає атрибут type&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<p><b>Результат:</b></p>
+<ul type="square">
+<li>Не має нумерації</li>
+<li>Кожен пункт — тег li</li>
+<li>Маркер задає атрибут type</li>
+</ul>
+</section>
+
+<hr>
+
+<!-- Блок 6 -->
+<section>
+<h2>Блок 6. Нумеровані списки</h2>
+<p><b>Питання:</b> Як створити нумерований список із власним стилем нумерації?</p>
+<p><b>Відповідь:</b> Нумерований список оголошується тегом &lt;ol&gt;. Атрибут type
+задає вид нумерації (I — римські цифри, A/a — латинські букви), атрибут start —
+число, з якого починається відлік, а атрибут value в &lt;li&gt; змінює номер
+конкретного пункту і всіх наступних.</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;ol type="I" start="3"&gt;
+  &lt;li&gt;Перший показаний пункт&lt;/li&gt;
+  &lt;li&gt;Другий пункт&lt;/li&gt;
+  &lt;li value="7"&gt;Пункт з новим номером&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+<p><b>Результат:</b></p>
+<ol type="I" start="3">
+<li>Перший показаний пункт</li>
+<li>Другий пункт</li>
+<li value="7">Пункт з новим номером</li>
+</ol>
+</section>
+
+<hr>
+
+<!-- Блок 7 -->
+<section>
+<h2>Блок 7. Список визначень</h2>
+<p><b>Питання:</b> Як створити список термінів з їхніми визначеннями?</p>
+<p><b>Відповідь:</b> Список визначень оголошується тегом &lt;dl&gt;. Кожен термін
+розміщується в тезі &lt;dt&gt;, а його визначення — у тезі &lt;dd&gt;.</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Мова розмітки гіпертексту&lt;/dd&gt;
+  &lt;dt&gt;Тег&lt;/dt&gt;
+  &lt;dd&gt;Ключове слово в кутових дужках, що визначає елемент&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+<p><b>Результат:</b></p>
+<dl>
+<dt>HTML</dt>
+<dd>Мова розмітки гіпертексту</dd>
+<dt>Тег</dt>
+<dd>Ключове слово в кутових дужках, що визначає елемент</dd>
+</dl>
+</section>
+
+<hr>
+
+<!-- Блок 8 -->
+<section>
+<h2>Блок 8. Вкладені списки</h2>
+<p><b>Питання:</b> Як створити багаторівневий (вкладений) список?</p>
+<p><b>Відповідь:</b> Для цього всередину тегу &lt;li&gt; одного списку вкладається
+ще один список (&lt;ul&gt; або &lt;ol&gt;).</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;Теги форматування тексту
+    &lt;ol&gt;
+      &lt;li&gt;b, i, u&lt;/li&gt;
+      &lt;li&gt;strong, em&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Теги списків
+    &lt;ul&gt;
+      &lt;li&gt;ul&lt;/li&gt;
+      &lt;li&gt;ol&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<p><b>Результат:</b></p>
+<ul>
+<li>Теги форматування тексту
+<ol>
+<li>b, i, u</li>
+<li>strong, em</li>
+</ol>
+</li>
+<li>Теги списків
+<ul>
+<li>ul</li>
+<li>ol</li>
+</ul>
+</li>
+</ul>
+</section>
+
+<hr>
+
+<!-- Блок 9 -->
+<section>
+<h2>Блок 9. Форматування тексту</h2>
+<p><b>Питання:</b> Як зробити текст жирним, курсивним, підкресленим чи виділеним
+індексом?</p>
+<p><b>Відповідь:</b> Для цього застосовують теги &lt;b&gt; (жирний), &lt;i&gt;
+(курсив), &lt;u&gt; (підкреслений), &lt;strong&gt; і &lt;em&gt; (акцентований
+жирний/курсив), &lt;sup&gt;/&lt;sub&gt; (верхній/нижній індекс).</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;p&gt;Цей &lt;b&gt;тег&lt;/b&gt; є &lt;i&gt;важливим&lt;/i&gt; елементом
+&lt;u&gt;розмітки&lt;/u&gt;, а &lt;strong&gt;strong&lt;/strong&gt; додає
+&lt;em&gt;смислове&lt;/em&gt; наголошення.&lt;/p&gt;
+&lt;p&gt;H&lt;sub&gt;2&lt;/sub&gt;O, x&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;</code></pre>
+<p><b>Результат:</b></p>
+<p>Цей <b>тег</b> є <i>важливим</i> елементом <u>розмітки</u>, а
+<strong>strong</strong> додає <em>смислове</em> наголошення.</p>
+<p>H<sub>2</sub>O, x<sup>2</sup></p>
+</section>
+
+<hr>
+
+<!-- Блок 10 -->
+<section>
+<h2>Блок 10. Спеціальні символи</h2>
+<p><b>Питання:</b> Як вивести на сторінці символи &lt;, &gt;, знак градуса чи
+нерозривний пробіл, якщо вони зарезервовані самим HTML?</p>
+<p><b>Відповідь:</b> Для цього застосовують спеціальні HTML-сутності, що
+починаються з амперсанда: &amp;lt; &amp;gt; &amp;deg; &amp;copy; &amp;nbsp;</p>
+<p><b>HTML-код:</b></p>
+<pre><code>3 &amp;gt; 2 &lt;br&gt;
+4 &amp;lt; 5 &lt;br&gt;
+32&amp;deg;C &lt;br&gt;
+&amp;copy; 2026</code></pre>
+<p><b>Результат:</b></p>
+<p>
+3 &gt; 2<br>
+4 &lt; 5<br>
+32&deg;C<br>
+&copy; 2026
+</p>
+</section>
+
+<hr>
+
+<!-- Блок 11 -->
+<section>
+<h2>Блок 11. Таблиці</h2>
+<p><b>Питання:</b> Як створити просту таблицю в HTML?</p>
+<p><b>Відповідь:</b> Таблиця оголошується тегом &lt;table&gt;. Рядки описуються
+тегом &lt;tr&gt;, заголовки стовпців — &lt;th&gt;, а звичайні комірки — &lt;td&gt;.
+Атрибут border задає товщину рамки, colspan — об'єднання комірок по горизонталі.</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;Тег&lt;/th&gt;&lt;th&gt;Призначення&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&amp;lt;p&amp;gt;&lt;/td&gt;&lt;td&gt;Абзац тексту&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&amp;lt;a&amp;gt;&lt;/td&gt;&lt;td&gt;Гіперпосилання&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td colspan="2"&gt;Кінець таблиці&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p><b>Результат:</b></p>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>Тег</th><th>Призначення</th></tr>
+<tr><td>&lt;p&gt;</td><td>Абзац тексту</td></tr>
+<tr><td>&lt;a&gt;</td><td>Гіперпосилання</td></tr>
+<tr><td colspan="2">Кінець таблиці</td></tr>
+</table>
+</section>
+
+<hr>
+
+<!-- Блок 12 -->
+<section>
+<h2>Блок 12. Горизонтальна лінія</h2>
+<p><b>Питання:</b> Як розділити блоки контенту горизонтальною лінією?</p>
+<p><b>Відповідь:</b> Для цього використовується непарний тег &lt;hr&gt;. Атрибути
+color, size, width дозволяють керувати кольором, товщиною і шириною лінії.</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;hr&gt;
+&lt;hr color="red" size="2" width="50%"&gt;
+&lt;hr color="blue" size="3" width="150"&gt;</code></pre>
+<p><b>Результат:</b></p>
+<hr>
+<hr color="red" size="2" width="50%">
+<hr color="blue" size="3" width="150">
+</section>
+
+<hr>
+
+<!-- Блок 13 -->
+<section>
+<h2>Блок 13. Абревіатура та адреса</h2>
+<p><b>Питання:</b> Як позначити скорочення та вказати контактні дані автора
+сторінки?</p>
+<p><b>Відповідь:</b> Для скорочень використовується тег &lt;abbr&gt; з атрибутом
+title (розшифровка), а для контактної інформації — тег &lt;address&gt;.</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;
+&lt;address&gt;
+  Автор сторінки: Савош С.М., гр. ФЕІ-25с
+&lt;/address&gt;</code></pre>
+<p><b>Результат:</b></p>
+<p><abbr title="HyperText Markup Language">HTML</abbr> &mdash; мова розмітки гіпертексту.</p>
+<address>
+Автор сторінки: Савош С.М., гр. ФЕІ-25с
+</address>
+</section>
+
+<hr>
+
+<!-- Блок 14 -->
+<section>
+<h2>Блок 14. Форма введення даних</h2>
+<p><b>Питання:</b> Як створити просту форму для введення тексту користувачем?</p>
+<p><b>Відповідь:</b> Форма створюється контейнером &lt;form&gt;, усередині якого
+розміщується поле &lt;input type="text"&gt;, пов'язана з ним підпис &lt;label&gt;
+та кнопка відправки &lt;input type="submit"&gt;.</p>
+<p><b>HTML-код:</b></p>
+<pre><code>&lt;form name="forma1"&gt;
+  &lt;label for="tag"&gt;Введіть назву тегу:&lt;/label&gt;
+  &lt;input type="text" id="tag" name="tag" size="20"&gt;
+  &lt;input type="submit" value="Перевірити"&gt;
+&lt;/form&gt;</code></pre>
+<p><b>Результат:</b></p>
+<form name="forma1">
+<label for="tag">Введіть назву тегу:</label>
+<input type="text" id="tag" name="tag" size="20">
+<input type="submit" value="Перевірити">
+</form>
+</section>
+
+<hr>
+
+<footer>
+<p>&copy; 2026, Савош Станіслав Миколайович, гр. ФЕІ-25с. Лабораторна робота №1 — вивчення HTML тегів.</p>
+</footer>
+
+</body>
+</html>
