@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Academy — навчання</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Web Academy</div>
+    <ul class="steps">
+      <li class="done">1. Реєстрація</li>
+      <li class="done">2. Справи</li>
+      <li class="active">3. Навчання</li>
+      <li>4. Гра</li>
+    </ul>
+    <div class="user"></div>
+  </header>
+
+  <main class="container">
+    <h1>Повторимо матеріал</h1>
+    <p class="hint">За три спроби тест не пройдено на максимум.
+      Перегляньте короткий конспект і спробуйте ще раз.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>HTML</h3>
+        <ul>
+          <li>&lt;a href&gt; — посилання</li>
+          <li>alt — текст замість зображення</li>
+          <li>&lt;footer&gt; — підвал сторінки</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>CSS</h3>
+        <ul>
+          <li>color — колір тексту</li>
+          <li>#menu — селектор за id</li>
+          <li>display: flex — елементи в рядок</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>JavaScript</h3>
+        <ul>
+          <li>const — незмінна змінна</li>
+          <li>querySelector() — пошук елемента</li>
+          <li>addEventListener() — події</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="retryButton">Повторити тест (3 нові спроби)</button>
+      <button class="btn secondary" id="logoutButton">Почати з реєстрації</button>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script>
+    requireUser();
+
+    document.querySelector("#retryButton").addEventListener("click", function () {
+      localStorage.setItem("attempts", 0);
+      location.href = "test.html";
+    });
+
+    document.querySelector("#logoutButton").addEventListener("click", logout);
+  </script>
+</body>
+</html>

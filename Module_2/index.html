@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Academy — реєстрація</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Web Academy</div>
+    <ul class="steps">
+      <li class="active">1. Реєстрація</li>
+      <li>2. Справи</li>
+      <li>3. Тест</li>
+      <li>4. Гра</li>
+    </ul>
+    <div class="user"></div>
+  </header>
+
+  <main class="container">
+    <h1>Реєстрація</h1>
+    <p class="hint">Вивчіть web технології, пройдіть тест на максимальний бал
+      і отримайте доступ до гри «Хрестики-нулики». На тест є 3 спроби.</p>
+
+    <form id="regForm">
+      <input type="text" id="nameInput" placeholder="Ваше ім'я">
+      <p class="error" id="error"></p>
+      <button type="submit" class="btn">Почати навчання</button>
+    </form>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script>
+    const form = document.querySelector("#regForm");
+    const nameInput = document.querySelector("#nameInput");
+    const error = document.querySelector("#error");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+
+      if (name.length < 2) {
+        error.textContent = "Введіть ім'я (щонайменше 2 символи)";
+        return;
+      }
+
+      localStorage.clear();               // новий користувач — новий прогрес
+      localStorage.setItem("userName", name);
+      location.href = "todo.html";
+    });
+  </script>
+</body>
+</html>

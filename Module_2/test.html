@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Academy — тест</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Web Academy</div>
+    <ul class="steps">
+      <li class="done">1. Реєстрація</li>
+      <li class="done">2. Справи</li>
+      <li class="active">3. Тест</li>
+      <li>4. Гра</li>
+    </ul>
+    <div class="user"></div>
+  </header>
+
+  <main class="container">
+    <h1>Тест з основ web технологій</h1>
+    <p class="hint">Щоб відкрити гру, потрібно правильно відповісти на всі питання.</p>
+
+    <p class="attempts" id="attemptsText"></p>
+
+    <div id="quiz"></div>
+
+    <button class="btn" id="checkButton">Перевірити</button>
+
+    <div id="result"></div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/test.js"></script>
+</body>
+</html>

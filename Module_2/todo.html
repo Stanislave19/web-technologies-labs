@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Academy — список справ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Web Academy</div>
+    <ul class="steps">
+      <li class="done">1. Реєстрація</li>
+      <li class="active">2. Справи</li>
+      <li>3. Тест</li>
+      <li>4. Гра</li>
+    </ul>
+    <div class="user"></div>
+  </header>
+
+  <main class="container">
+    <h1>Мій список справ</h1>
+    <p class="hint">Коли виконаєте справу «Вивчити web технології», відкриється тест.</p>
+
+    <div class="row">
+      <input type="text" id="taskInput" placeholder="Нова справа">
+      <button class="btn" id="addButton">Додати</button>
+    </div>
+
+    <ul class="todo-list" id="todoList"></ul>
+
+    <div class="unlock" id="unlock">
+      <p>Web технології вивчено! Перевірте свої знання.</p>
+      <a href="test.html" class="btn green">Перейти до тесту</a>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/todo.js"></script>
+</body>
+</html>

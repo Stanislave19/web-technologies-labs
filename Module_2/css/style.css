@@ -1,0 +1,398 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #e0eafc, #cfdef3);
+  color: #2c3e50;
+}
+
+/* Шапка з кроками проекту */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background: #2c3e50;
+  color: #fff;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+.steps li {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #aab7c4;
+}
+
+.steps li.active {
+  background: #3498db;
+  color: #fff;
+}
+
+.steps li.done {
+  color: #2ecc71;
+}
+
+.user {
+  font-size: 14px;
+  color: #aab7c4;
+}
+
+/* Основний контейнер */
+.container {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 30px 36px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(44, 62, 80, 0.12);
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: 30px;
+}
+
+.hint {
+  margin-bottom: 22px;
+  color: #6b7c8d;
+  line-height: 1.5;
+}
+
+/* Форми і кнопки */
+input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 2px solid #d5dde5;
+  border-radius: 8px;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  font-size: 16px;
+  color: #fff;
+  background: #3498db;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #2980b9;
+}
+
+.btn.green {
+  background: #27ae60;
+}
+
+.btn.secondary {
+  color: #2c3e50;
+  background: #ecf0f1;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.error {
+  min-height: 22px;
+  margin-top: 8px;
+  color: #e74c3c;
+}
+
+/* TODO list */
+.todo-list {
+  list-style: none;
+  margin: 20px 0;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background: #f5f8fb;
+  border-radius: 8px;
+}
+
+.todo-list li span {
+  flex: 1;
+}
+
+.todo-list li.completed span {
+  text-decoration: line-through;
+  color: #95a5a6;
+}
+
+.todo-list li.main {
+  border-left: 4px solid #3498db;
+}
+
+.todo-list input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.delete {
+  padding: 4px 10px;
+  color: #e74c3c;
+  background: none;
+  border: 1px solid #e74c3c;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.unlock {
+  display: none;
+  padding: 18px;
+  text-align: center;
+  background: #eafaf1;
+  border: 2px dashed #27ae60;
+  border-radius: 10px;
+  animation: appear 0.5s ease;
+}
+
+.unlock.show {
+  display: block;
+}
+
+.unlock p {
+  margin-bottom: 12px;
+}
+
+/* Тест */
+.attempts {
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  background: #fef9e7;
+  border-radius: 8px;
+}
+
+.question-block {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid #e1e8ef;
+  border-radius: 10px;
+}
+
+.question-block h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.answer-block {
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.answer-block:hover {
+  background: #f0f5fa;
+}
+
+.answer-block label {
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+.answer-block.correct {
+  background: #d5f5e3;
+}
+
+.answer-block.wrong {
+  background: #fadbd8;
+  text-decoration: line-through;
+}
+
+.question-block.unanswered {
+  background: #fef9e7;
+  border-color: #f1c40f;
+}
+
+#result {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+#result.show {
+  display: block;
+}
+
+#result.success {
+  background: #eafaf1;
+}
+
+#result.fail {
+  background: #fdedec;
+}
+
+#result .score {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+#result .btn {
+  margin-top: 12px;
+}
+
+/* Сторінка навчання */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.card {
+  padding: 16px;
+  background: #f5f8fb;
+  border-radius: 10px;
+  border-top: 4px solid #3498db;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.card li {
+  margin-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Гра */
+.game {
+  text-align: center;
+}
+
+.score-board {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.score-board div {
+  min-width: 100px;
+  padding: 8px;
+  background: #f5f8fb;
+  border-radius: 10px;
+}
+
+.score-board b {
+  display: block;
+  font-size: 22px;
+}
+
+#status {
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+
+.game-board {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 6px;
+  padding: 6px;
+  background: #2c3e50;
+  border-radius: 12px;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  font-weight: bold;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cell:hover {
+  background: #eef3f8;
+}
+
+.cell.x { color: #e74c3c; }
+.cell.o { color: #2980b9; }
+
+.cell.x, .cell.o {
+  animation: appear 0.3s ease;
+}
+
+.cell.win {
+  background: #f9e79f;
+}
+
+#message {
+  min-height: 34px;
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #27ae60;
+}
+
+.game .row {
+  justify-content: center;
+}
+
+@keyframes appear {
+  from { transform: scale(0.3); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .container {
+    margin: 16px;
+    padding: 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
