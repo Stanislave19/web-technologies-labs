@@ -1,0 +1,244 @@
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    line-height: 24px;
+    color: #626262;
+    background-color: #fafafa;
+}
+
+a {
+    color: #b4ad9e;
+}
+
+a:hover {
+    color: #333;
+}
+
+/* HEADER (flex) */
+#top {
+    max-width: 1200px;
+    margin: 40px auto 30px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+}
+
+.header-img {
+    flex: 0 0 240px;
+    text-align: center;
+}
+
+.header-text {
+    flex: 1;
+}
+
+.main-title {
+    font-size: 30px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.author {
+    font-family: 'Ubuntu', sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    color: #b4ad9e;
+    margin: 30px 0;
+}
+
+.intro {
+    padding-bottom: 20px;
+}
+
+.main-img {
+    padding: 5px;
+    border: 1px solid #626262;
+    background-color: #fff;
+}
+
+/* NAV (flex) */
+.top-nav {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    padding: 15px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.top-nav a {
+    padding: 6px 18px;
+    border: 1px solid #b4ad9e;
+    font-family: 'Ubuntu', sans-serif;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.top-nav a:hover {
+    background-color: #b4ad9e;
+    color: #fff;
+}
+
+/* CONTAINER (grid) */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: sticky;
+    top: 20px;
+    padding: 20px;
+    background-color: #f0f0f0;
+}
+
+.sidebar-title {
+    margin-top: 0;
+    font-family: 'Ubuntu', sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    color: #333;
+}
+
+.toc {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.toc a {
+    text-decoration: none;
+}
+
+/* MAIN (grid) */
+.content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.block {
+    min-width: 0;
+    padding: 25px;
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    border-top: 3px solid #b4ad9e;
+}
+
+.block-wide {
+    grid-column: 1 / -1;
+}
+
+.block-title {
+    font-size: 22px;
+    line-height: 30px;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.question {
+    font-style: italic;
+}
+
+.label b {
+    font-family: 'Ubuntu', sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    color: #b4ad9e;
+}
+
+.code {
+    background: #f5f5f5;
+    padding: 20px;
+    font-size: 13px;
+    border-left: 3px solid #b4ad9e;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* TABLE */
+.tag-table {
+    border-collapse: collapse;
+}
+
+.tag-table th {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.tag-table tr:nth-child(even) {
+    background-color: #f5f5f5;
+}
+
+/* FORM */
+.tag-form input[type="text"] {
+    border: none;
+    border-bottom: 1px solid #000;
+    outline: none;
+    font-family: 'Playfair Display', serif;
+}
+
+.tag-form input[type="submit"] {
+    padding: 5px 20px;
+    border: 1px solid #626262;
+    background: none;
+    color: #626262;
+}
+
+.tag-form input[type="submit"]:hover {
+    color: #b4ad9e;
+    border-color: #b4ad9e;
+}
+
+/* FOOTER (flex) */
+.page-footer {
+    margin-top: 50px;
+    padding: 20px 40px;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 1000px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    #top {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .page-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 0;
+    }
+}
