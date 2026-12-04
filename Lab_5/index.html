@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тест з Web-технологій</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1>Онлайн-тест з web технологій</h1>
+        <p class="subtitle">HTML · CSS · JavaScript · DOM · основи Web</p>
+    </header>
+
+    <main class="container">
+        <p class="instruction">
+            Оберіть одну правильну відповідь для кожного питання
+            і натисніть кнопку «Перевірити».
+        </p>
+
+        <div class="progress">
+            <span id="progressText">Відповідей: 0 із 0</span>
+            <div class="progress-bar"><div id="progressFill"></div></div>
+        </div>
+
+        <div id="quiz"></div>
+
+        <div class="buttons">
+            <button id="checkButton">Перевірити</button>
+            <button id="restartButton" class="secondary">Пройти тест ще раз</button>
+        </div>
+
+        <div id="result"></div>
+    </main>
+
+    <footer class="page-footer">
+        <p>Практична робота №5 · Савош С.М., ФЕІ-25с · 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

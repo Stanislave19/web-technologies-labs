@@ -1,0 +1,243 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef1f6;
+    color: #1f2933;
+}
+
+/* Заголовок сторінки */
+.page-header {
+    background: linear-gradient(135deg, #2b4c7e, #3f72af);
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 16px;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 34px;
+}
+
+.subtitle {
+    margin: 0;
+    opacity: 0.85;
+}
+
+/* Контейнер тесту */
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px 30px;
+    background-color: #ffffff;
+    border: 1px solid #d6dce5;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.instruction {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+/* Індикатор кількості відповідей */
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#progressText {
+    white-space: nowrap;
+    font-weight: bold;
+    color: #2b4c7e;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 10px;
+    background-color: #dde3ec;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0;
+    height: 100%;
+    background-color: #3f72af;
+    transition: width 0.3s;
+}
+
+/* Блок одного питання */
+.question-block {
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #d6dce5;
+    border-left: 5px solid #3f72af;
+    border-radius: 8px;
+    background-color: #f1f3f5;
+}
+
+.question-block h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.question-block.unanswered {
+    border-left-color: #f0a500;
+    background-color: #fff6df;
+}
+
+/* Варіант відповіді */
+.answer-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.answer-block:hover {
+    background-color: #e2e8f0;
+}
+
+.answer-block input {
+    margin: 0;
+    cursor: pointer;
+}
+
+.answer-block label {
+    cursor: pointer;
+    flex: 1;
+}
+
+/* Підсвічування після перевірки */
+.answer-block.correct {
+    background-color: #d4f5dc;
+    border-color: #2f9e44;
+    color: #1b5e2a;
+    font-weight: bold;
+}
+
+.answer-block.wrong {
+    background-color: #ffd9d9;
+    border-color: #e03131;
+    color: #8a1c1c;
+    text-decoration: line-through;
+}
+
+.answer-block.disabled {
+    cursor: default;
+}
+
+.answer-block.disabled:hover {
+    background-color: transparent;
+}
+
+.answer-block.correct:hover {
+    background-color: #d4f5dc;
+}
+
+.answer-block.wrong:hover {
+    background-color: #ffd9d9;
+}
+
+/* Кнопки */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 16px;
+    color: #ffffff;
+    background-color: #2b4c7e;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background-color: #3f72af;
+}
+
+button.secondary {
+    background-color: #6c7a89;
+}
+
+button.secondary:hover {
+    background-color: #8796a5;
+}
+
+button:disabled {
+    background-color: #a9b4c2;
+    cursor: default;
+    transform: none;
+}
+
+/* Блок результату */
+#result {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 20px;
+}
+
+#result.show {
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #3f72af;
+    background-color: #e7f0fb;
+}
+
+#result.warning {
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #f0a500;
+    background-color: #fff6df;
+    font-size: 17px;
+}
+
+#result .score {
+    font-weight: bold;
+    font-size: 24px;
+    color: #2b4c7e;
+}
+
+#result .grade {
+    margin-top: 8px;
+}
+
+.page-footer {
+    text-align: center;
+    padding: 15px;
+    color: #6c7a89;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        margin: 15px 10px;
+        padding: 15px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+}
