@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Хрестики-нулики</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e0eafc, #cfdef3);
+      color: #2c3e50;
+    }
+
+    h1 {
+      font-size: 40px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .score {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .score div {
+      min-width: 100px;
+      padding: 8px 14px;
+      text-align: center;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .score b {
+      display: block;
+      font-size: 24px;
+    }
+
+    #status {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 6px;
+      padding: 6px;
+      background: #2c3e50;
+      border-radius: 12px;
+    }
+
+    .cell {
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      font-weight: bold;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .cell:hover {
+      background: #eef3f8;
+    }
+
+    .cell.x {
+      color: #e74c3c;
+    }
+
+    .cell.o {
+      color: #2980b9;
+    }
+
+    .cell.x, .cell.o {
+      animation: appear 0.3s ease;
+    }
+
+    .cell.win {
+      background: #f9e79f;
+    }
+
+    @keyframes appear {
+      from { transform: scale(0.2); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    #message {
+      min-height: 36px;
+      margin-top: 20px;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    #message.win  { color: #27ae60; }
+    #message.draw { color: #e67e22; }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 16px;
+      color: #fff;
+      background: #2c3e50;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #34495e;
+    }
+
+    button.secondary {
+      color: #2c3e50;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>ХРЕСТИКИ-НУЛИКИ</h1>
+
+  <div class="score">
+    <div>Гравець X<b id="scoreX">0</b></div>
+    <div>Нічиї<b id="scoreDraw">0</b></div>
+    <div>Гравець O<b id="scoreO">0</b></div>
+  </div>
+
+  <p id="status">Хід: X</p>
+
+  <div class="game-board">
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+  </div>
+
+  <p id="message"></p>
+
+  <div class="buttons">
+    <button id="restartButton">Нова гра</button>
+    <button id="resetScoreButton" class="secondary">Скинути рахунок</button>
+  </div>
+
+  <script>
+    // Елементи сторінки
+    const cells = document.querySelectorAll(".cell");
+    const statusText = document.querySelector("#status");
+    const message = document.querySelector("#message");
+    const restartButton = document.querySelector("#restartButton");
+    const resetScoreButton = document.querySelector("#resetScoreButton");
+
+    // Стан гри
+    let currentPlayer = "X";
+    let gameActive = true;
+    let gameBoard = ["", "", "", "", "", "", "", "", ""];
+    let score = { X: 0, O: 0, draw: 0 };
+
+    // Виграшні комбінації: 3 рядки, 3 стовпці, 2 діагоналі
+    const winningCombinations = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+
+    // Обробник кліку для кожної клітинки
+    cells.forEach(function (cell, index) {
+      cell.addEventListener("click", function () {
+        // клітинка зайнята або гра завершена
+        if (cell.textContent !== "" || !gameActive) {
+          return;
+        }
+
+        cell.textContent = currentPlayer;
+        cell.classList.add(currentPlayer.toLowerCase());
+        gameBoard[index] = currentPlayer;
+
+        const winLine = checkWinner();
+
+        if (winLine) {
+          gameActive = false;
+          winLine.forEach(function (i) {
+            cells[i].classList.add("win");
+          });
+          message.textContent = "Переміг гравець " + currentPlayer + "!";
+          message.className = "win";
+          statusText.textContent = "Гру завершено";
+          score[currentPlayer]++;
+        } else if (!gameBoard.includes("")) {
+          gameActive = false;
+          message.textContent = "Нічия!";
+          message.className = "draw";
+          statusText.textContent = "Гру завершено";
+          score.draw++;
+        } else {
+          switchPlayer();
+        }
+
+        updateScore();
+      });
+    });
+
+    // Зміна гравця
+    function switchPlayer() {
+      if (currentPlayer === "X") {
+        currentPlayer = "O";
+      } else {
+        currentPlayer = "X";
+      }
+      statusText.textContent = "Хід: " + currentPlayer;
+    }
+
+    // Перевірка переможця: повертає виграшну комбінацію або null
+    function checkWinner() {
+      for (const combination of winningCombinations) {
+        const [a, b, c] = combination;
+        if (gameBoard[a] !== "" &&
+            gameBoard[a] === gameBoard[b] &&
+            gameBoard[a] === gameBoard[c]) {
+          return combination;
+        }
+      }
+      return null;
+    }
+
+    // Виведення рахунку
+    function updateScore() {
+      document.querySelector("#scoreX").textContent = score.X;
+      document.querySelector("#scoreO").textContent = score.O;
+      document.querySelector("#scoreDraw").textContent = score.draw;
+    }
+
+    // Нова гра
+    restartButton.addEventListener("click", function () {
+      gameBoard = ["", "", "", "", "", "", "", "", ""];
+      cells.forEach(function (cell) {
+        cell.textContent = "";
+        cell.className = "cell";
+      });
+      currentPlayer = "X";
+      gameActive = true;
+      statusText.textContent = "Хід: X";
+      message.textContent = "";
+      message.className = "";
+    });
+
+    // Скидання загального рахунку
+    resetScoreButton.addEventListener("click", function () {
+      score = { X: 0, O: 0, draw: 0 };
+      updateScore();
+    });
+  </script>
+</body>
+</html>
